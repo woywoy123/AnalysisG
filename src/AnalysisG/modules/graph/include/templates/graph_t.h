@@ -113,6 +113,7 @@ class graph_t :
 
         torch::Tensor* edge_index = nullptr; 
         torch::Tensor* node_index = nullptr; 
+
         std::map<std::string, int>* data_map_graph = nullptr; 
         std::map<std::string, int>* data_map_node  = nullptr;         
         std::map<std::string, int>* data_map_edge  = nullptr;         

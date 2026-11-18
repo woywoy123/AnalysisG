@@ -7,7 +7,7 @@ from libcpp.map           cimport map, pair
 from libcpp.string        cimport string
 from libcpp.vector        cimport vector
 import pathlib
-import pickle 
+import pickle
 
 
 cdef string enc(str val): return val.encode("utf-8")

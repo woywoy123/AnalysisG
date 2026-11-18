@@ -21,6 +21,40 @@ std::vector<particle_template*> metric_template::make_particle(
     return ptx; 
 }
 
+std::vector<int> metric_template::get_vi(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<int>>( gre, key); 
+}
+
+std::vector<long> metric_template::get_vl(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<long>>( gre, key); 
+}
+
+std::vector<float> metric_template::get_vf(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<float>>( gre, key); 
+}
+
+std::vector<double> metric_template::get_vd(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<double>>( gre, key); 
+}
+
+
+std::vector<std::vector<int>> metric_template::get_vvi(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<std::vector<int>>>( gre, key); 
+}
+
+std::vector<std::vector<long>> metric_template::get_vvl(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<std::vector<long>>>( gre, key); 
+}
+
+std::vector<std::vector<float>> metric_template::get_vvf(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<std::vector<float>>>( gre, key); 
+}
+
+std::vector<std::vector<double>> metric_template::get_vvd(graph_enum gre, std::string key){
+    return this -> session -> get<std::vector<std::vector<double>>>( gre, key); 
+}
+
+
 std::map<int, torch::TensorOptions*> metric_template::get_devices(){
     std::map<int, torch::TensorOptions*> out = {}; 
     std::map<std::string, model_template*>::iterator itx; 

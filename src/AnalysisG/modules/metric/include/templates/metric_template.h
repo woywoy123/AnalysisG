@@ -242,6 +242,16 @@ class metric_template:
             return out; 
         }
 
+        std::vector<int>    get_vi(graph_enum gre, std::string key); 
+        std::vector<long>   get_vl(graph_enum gre, std::string key); 
+        std::vector<float>  get_vf(graph_enum gre, std::string key); 
+        std::vector<double> get_vd(graph_enum gre, std::string key); 
+
+        std::vector<std::vector<int>>    get_vvi(graph_enum gre, std::string key); 
+        std::vector<std::vector<long>>   get_vvl(graph_enum gre, std::string key); 
+        std::vector<std::vector<float>>  get_vvf(graph_enum gre, std::string key); 
+        std::vector<std::vector<double>> get_vvd(graph_enum gre, std::string key); 
+
         std::vector<particle_template*> make_particle(
                 std::vector<std::vector<double>>* pt,  std::vector<std::vector<double>>* eta, 
                 std::vector<std::vector<double>>* phi, std::vector<std::vector<double>>* energy
@@ -250,8 +260,8 @@ class metric_template:
     private:
         friend analysis;
         writer*                          handle = nullptr; 
-        std::vector<metric_model_t*>*      data = nullptr; 
         metric_t*                       session = nullptr; 
+        std::vector<metric_model_t*>*      data = nullptr; 
          
         std::string outdir  = "";
         std::map<std::string, std::string>                                  _variables = {}; 

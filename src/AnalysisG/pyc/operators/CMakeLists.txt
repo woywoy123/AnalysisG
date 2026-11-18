@@ -19,5 +19,5 @@ endif()
 target_include_directories(pyc_operators PRIVATE include/operators)
 target_include_directories(pyc_operators PUBLIC include)
 target_link_libraries(pyc_operators PUBLIC pyc_utils)
-target_compile_options(pyc_operators PRIVATE -fPIC)
+target_compile_options(pyc_operators PRIVATE -fPIC -Wno-deprecated-gpu-targets)
 

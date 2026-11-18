@@ -17,7 +17,7 @@ target_include_directories(pyc_nusol-base PUBLIC include)
 target_link_libraries(pyc_nusol-base PUBLIC pyc_utils pyc_physics pyc_operators)
 set_property(TARGET pyc_nusol-base PROPERTY CUDA_SEPARATE_COMPILATION ON)
 target_compile_options(pyc_nusol-base PUBLIC $<$<COMPILE_LANGUAGE:CUDA>: --expt-relaxed-constexpr>)
-target_compile_options(pyc_nusol-base PRIVATE -fPIC)
+target_compile_options(pyc_nusol-base PRIVATE -fPIC -Wno-deprecated-gpu-targets)
 
 set(SOURCE_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/include/nusol/nusol.cuh
@@ -38,5 +38,5 @@ endif()
 target_include_directories(pyc_nusol PRIVATE include/nusol)
 target_include_directories(pyc_nusol PUBLIC include)
 target_link_libraries(pyc_nusol PUBLIC pyc_utils pyc_physics pyc_operators pyc_transform)
-target_compile_options(pyc_nusol PRIVATE -fPIC)
+target_compile_options(pyc_nusol PRIVATE -fPIC -Wno-deprecated-gpu-targets)
 

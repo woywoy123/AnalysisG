@@ -20,6 +20,7 @@ class tools
         static void delete_path(std::string path); 
         static bool is_file(std::string path); 
         static void rename(std::string start, std::string target); 
+
         static std::string absolute_path(std::string path); 
         static std::vector<std::string> ls(std::string path, std::string ext = ""); 
 
@@ -31,16 +32,23 @@ class tools
             return ss.str(); 
         } 
 
+        template <typename T> 
+        static int sgn(T val) {return (T(0) < val) - (val < T(0));}
+
+        static std::string to_string(int val); 
         static std::string to_string(double val, int prec); 
         static std::string to_string(long double val, int prec); 
+        static int extract_int(const std::string& s);
 
         static void replace(std::string* in, std::string repl_str, std::string repl_with); 
         static bool has_string(const std::string* inpt, std::string trg); 
         static bool ends_with(const std::string* inpt, std::string val); 
         static bool has_value(const std::vector<std::string>* data, std::string trg); 
 
-        static std::vector<std::string> split(std::string in, std::string delim);
-        static std::vector<std::string> split(std::string in, size_t n);
+        static std::string format(std::string* inpt, std::string delim); 
+        static std::vector<std::string> split(std::string* in, std::string delim);
+        static std::vector<std::string> split(std::string  in, std::string delim);
+        static std::vector<std::string> split(std::string  in, size_t n);
         static std::string get_splits(std::string* in, std::string delim, int index = -1); 
 
         static std::string hash(std::string input, int len = 18);

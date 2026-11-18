@@ -16,18 +16,18 @@ cdef extern from "<io/io.h>" nogil:
 
         # hdf5 wrappers
         bool start(string filename, string read_write) except+ nogil
-        void end() except+ nogil
+        void end()                                     except+ nogil
 
-        vector[string] dataset_names() except+ nogil
+        vector[string] dataset_names()     except+ nogil
         bool has_dataset_name(string name) except+ nogil
 
         # ROOT wrappers
-        map[string, long] root_size() except+ nogil
-        void check_root_file_paths() except+ nogil
-        bool scan_keys() except+ nogil
-        void root_begin() except+ nogil
-        void root_end() except+ nogil
-        void trigger_pcm() except+ nogil
+        map[string, long] root_size()    except+ nogil
+        void check_root_file_paths()     except+ nogil
+        bool scan_keys()                 except+ nogil
+        void root_begin()                except+ nogil
+        void root_end()                  except+ nogil
+        void trigger_pcm()               except+ nogil
         map[string, data_t*]* get_data() except+ nogil
 
         # ------ parameters ------- #
@@ -39,8 +39,8 @@ cdef extern from "<io/io.h>" nogil:
         vector[string] branches
         vector[string] leaves
 
-        map[string, bool] root_files
         map[string, meta*] meta_data
+        map[string, bool] root_files
         map[string, map[string, long]] tree_entries
         map[string, map[string, string]] leaf_typed
         map[string, map[string, map[string, vector[string]]]] keys

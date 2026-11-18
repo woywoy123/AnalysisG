@@ -104,11 +104,13 @@ void notification::info(std::string message){
 }
 
 void notification::progressbar(float lProgress, std::string title){
+    if (lProgress < 0){lProgress = 0;}
+    if (lProgress > 1){lProgress = 1;}
     const char cFilled[] = "#####################################";
     const char cEmpty[]  = "                                     ";
-    size_t lFilledStart = (sizeof cFilled - 1) * (1 - lProgress);
     size_t lEmptyStart  = (sizeof cFilled - 1) * lProgress;
-    printf("\r %s | [%s%s] %.1f%%", title.c_str(), cFilled + lFilledStart, cEmpty + lEmptyStart, lProgress * 100);
+    size_t lFilledStart = (sizeof cFilled - 1) - lEmptyStart;
+    printf("\r %s | [%s%s] %.1f%%\033[K", title.c_str(), cFilled + lFilledStart, cEmpty + lEmptyStart, lProgress * 100);
     fflush(stdout);
 }
 
@@ -118,8 +120,10 @@ void notification::progressbar(std::vector<size_t>* threads, std::vector<size_t>
     for (size_t x(0); x < trgt -> size(); ++x){
         std::string tl = (*title)[x]; 
         float prg = float(threads -> at(x)) / float(trgt -> at(x)); 
-        size_t lFilledStart = (sizeof(cFilled) - 1) * (1 - prg);
+        if (prg < 0){prg = 0;}
+        if (prg > 1){prg = 1;}
         size_t lEmptyStart  = (sizeof(cFilled) - 1) * prg;
+        size_t lFilledStart = (sizeof(cFilled) - 1) - lEmptyStart;
         std::cout << tl << " [" << cFilled + lFilledStart << cEmpty + lEmptyStart << "] ";  
         std::cout << std::fixed << std::setprecision(4) << prg*100 << "%\n"; 
     }

@@ -171,9 +171,6 @@ void lossfx::build_fx_loss(torch::nn::TripletMarginWithDistanceLossImpl* lossfx_
     this -> m_triplet_margin_with_distance = generate_ops(lossfx_, &opx, this -> lss_cfg.defaults); 
 }
 
-
-
-
 torch::Tensor lossfx::loss(torch::Tensor* pred, torch::Tensor* truth){
     switch (this -> lss_cfg.fx){
         case loss_enum::bce                         : return this -> _fx_loss(this -> m_bce                         , pred, truth);  

@@ -21,6 +21,7 @@ set_property(TARGET cpyc PROPERTY CUDA_SEPARATE_COMPILATION ON)
 target_compile_options(cpyc PUBLIC $<$<COMPILE_LANGUAGE:CUDA>: --expt-relaxed-constexpr --default-stream-per-thread>)
 target_compile_definitions(cpyc PUBLIC PYC_CUDA ON)
 target_link_libraries(cpyc PUBLIC CUDA::cuda_driver)
+target_compile_options(cpyc PRIVATE -fPIC -Wno-deprecated-gpu-targets)
 endif()
-target_compile_options(cpyc PRIVATE -fPIC)
+
 install(TARGETS cpyc DESTINATION .)

@@ -20,17 +20,41 @@ void tools::replace(std::string* in, std::string to_repl, std::string repl_w) {
     in -> swap(buf); 
 }
 
+std::string tools::format(std::string* in, std::string delm){
+    std::string out = "";
+    std::vector<std::string> spl = tools::split(in, delm); 
+    for (size_t i(0); i < spl.size(); ++i){
+        if (!spl[i].size()){continue;}
+        out += delm + spl[i]; 
+    }
+    return out; 
+}
+
+std::vector<std::string> tools::split(std::string* inpt, std::string search) {
+    if (search.empty()) { return {*inpt}; }
+    size_t s_dim = search.length();
+    size_t pos = 0;
+
+    std::string token;
+    std::vector<std::string> out = {};
+    while ((pos = inpt -> find(search)) != std::string::npos){
+        out.push_back(inpt -> substr(0, pos));
+        inpt -> erase(0, pos + s_dim);
+    }
+    out.push_back(*inpt);
+    return out;
+}
+
+
 std::vector<std::string> tools::split(std::string inpt, std::string search) {
     if (search.empty()) { return {inpt}; }
     size_t pos = 0;
     size_t s_dim = search.length();
-    size_t index = 0;
     std::string token;
     std::vector<std::string> out = {};
     while ((pos = inpt.find(search)) != std::string::npos){
         out.push_back(inpt.substr(0, pos));
         inpt.erase(0, pos + s_dim);
-        ++index;
     }
     out.push_back(inpt);
     return out;
@@ -52,6 +76,19 @@ std::string tools::get_splits(std::string* in, std::string delm, int index){
     return (index < int(spl.size())) ? spl[spl.size() + index] : "xxxxxxxxxxxxxx"; 
 }
 
+int tools::extract_int(const std::string& s){
+    size_t i = s.size();
+    if (!i){return -1;}
+    while (i > 0 && (s[i - 1] < '0' || s[i - 1] > '9')){--i;}
+
+    size_t end = i;
+    while (i > 0 && s[i - 1] >= '0' && s[i - 1] <= '9'){--i;}
+
+    int val = 0;
+    for (size_t k = i; k < end; ++k){val = val * 10 + (s[k] - '0');}
+    return val;
+}
+
 std::string tools::hash(std::string input, int len) {
     std::hash<std::string> hasher; 
     std::stringstream ss; 
@@ -61,6 +98,10 @@ std::string tools::hash(std::string input, int len) {
     if (!diff) { return out; }
     out += std::string(std::abs(diff), '0'); 
     return out; 
+}
+
+std::string tools::to_string(int val){
+    return std::to_string(val); 
 }
 
 std::string tools::to_string(double val, int prec){
@@ -84,7 +125,7 @@ bool tools::has_string(const std::string* inpt, std::string trg){
 }
 
 bool tools::ends_with(const std::string* inpt, std::string val){
-    return inpt->size() >= val.size() && inpt->substr(inpt->size() - val.size()) == val;
+    return inpt -> size() >= val.size() && inpt -> substr(inpt->size() - val.size()) == val;
 }
 
 bool tools::has_value(const std::vector<std::string>* data, std::string trg){

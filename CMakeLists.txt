@@ -6,16 +6,16 @@ set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 set(CMAKE_POLICY_DEFAULT_CMP0135 NEW)
 
 find_package(ROOT   COMPONENTS RIO Tree Core REQUIRED)
-find_package(HDF5   REQUIRED COMPONENTS CXX)
 find_package(Python COMPONENTS Interpreter Development REQUIRED)
+find_package(HDF5   COMPONENTS CXX REQUIRED)
 
 get_target_property(ROOT_CXX_STANDARD ROOT::Core INTERFACE_COMPILE_FEATURES)
 string(REGEX MATCH "[0-9]+" ROOT_CXX_STANDARD "${CMAKE_CXX_STANDARD}")
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED OFF)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_CUDA_ARCHITECTURES "all")
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Dimt=ON")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3")
@@ -57,6 +57,19 @@ FetchContent_Declare(torch URL "https://download.pytorch.org/libtorch/cpu/libtor
 endif()
 FetchContent_MakeAvailable(torch)
 
+FetchContent_Declare(matplotplusplus
+GIT_REPOSITORY https://github.com/alandefreitas/matplotplusplus
+GIT_TAG origin/master)
+
+FetchContent_GetProperties(matplotplusplus)
+if(NOT matplotplusplus_POPULATED)
+FetchContent_Populate(matplotplusplus)
+add_subdirectory(
+${matplotplusplus_SOURCE_DIR} 
+${matplotplusplus_BINARY_DIR} 
+EXCLUDE_FROM_ALL)
+endif()
+
 execute_process(
 COMMAND python -c "import sysconfig; print(sysconfig.get_paths()['platlib'])" 
 OUTPUT_VARIABLE PYTHON_SITE_PACKAGES OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -72,6 +85,7 @@ message(STATUS      "ROOT: ${ROOT_LIBRARIES}")
 message(STATUS      "HDF5: ${HDF5_CXX_INCLUDE_DIRS}")
 message(STATUS "RAPIDJSON: ${RAPIDJSON_INCLUDE_DIR}")
 message(STATUS     "TORCH: ${TORCH_LIBRARIES}")
+message(STATUS     "MATPL++: ${matplotplusplus_INCLUDE_DIRS}")
 
 add_subdirectory(src/AnalysisG)
 file(INSTALL ${CMAKE_BINARY_DIR}/src/AnalysisG DESTINATION ${PYTHON_SITE_PACKAGES})

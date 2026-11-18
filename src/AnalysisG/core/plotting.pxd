@@ -13,12 +13,12 @@ from libcpp cimport bool, float
 cdef extern from "<plotting/plotting.h>" nogil:
 
     cdef cppclass plotting(notification, tools):
-        plotting() except+ nogil
-        string build_path() except+ nogil
-        float get_max(string) except+ nogil
-        float get_min(string) except+ nogil
-        float sum_of_weights() except+ nogil
-        float  min(vector[float]*) except+ nogil
+        plotting()                  except+ nogil
+        string build_path()         except+ nogil
+        float get_max(string)       except+ nogil
+        float get_min(string)       except+ nogil
+        float sum_of_weights()      except+ nogil
+        float  min(vector[float]*)  except+ nogil
         double min(vector[double]*) except+ nogil
         void build_error() except+ nogil
         void add_data(vector[float]* inpt, vector[float]* data) except+ nogil

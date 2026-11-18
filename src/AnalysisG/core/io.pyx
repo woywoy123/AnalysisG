@@ -22,8 +22,8 @@ cdef class IO:
 
     def __init__(self, root = []):
         self.prg = None
-        if isinstance(root, list): self.Files = root
-        elif isinstance(root, str): self.Files = [root]
+        if   isinstance(root, list): self.Files = root
+        elif isinstance(root, str):  self.Files = [root]
         else: return
 
     def __dealloc__(self):
@@ -43,8 +43,8 @@ cdef class IO:
 
     def __next__(self):
         cdef dict output = {}
-        cdef pair[string, data_t*] itr
         cdef data_t* idx = NULL
+        cdef pair[string, data_t*] itr
         for itr in deref(self.data_ops):
             if self.skip[itr.first]: continue
             output |= switch_board(itr.second)
@@ -106,7 +106,7 @@ cdef class IO:
 
     @Trees.setter
     def Trees(self, val):
-        if isinstance(val, str): val = [val]
+        if   isinstance(val, str): val = [val]
         elif isinstance(val, list): pass
         else: return
         self.ptr.trees = enc_list(val)
@@ -116,7 +116,7 @@ cdef class IO:
 
     @Branches.setter
     def Branches(self, val):
-        if isinstance(val, str): val = [val]
+        if   isinstance(val, str): val = [val]
         elif isinstance(val, list): pass
         else: return
         self.ptr.branches = enc_list(val)
@@ -126,7 +126,7 @@ cdef class IO:
 
     @Leaves.setter
     def Leaves(self, val):
-        if isinstance(val, str): val = [val]
+        if   isinstance(val, str): val = [val]
         elif isinstance(val, list): pass
         else: return
         self.ptr.leaves = enc_list(val)
@@ -144,7 +144,7 @@ cdef class IO:
     @Files.setter
     def Files(self, val):
         cdef list f_val = []
-        if isinstance(val, str): f_val.append(val)
+        if   isinstance(val, str):  f_val.append(val)
         elif isinstance(val, list): f_val += val
         else: return
         if not len(f_val): self.ptr.root_files.clear()

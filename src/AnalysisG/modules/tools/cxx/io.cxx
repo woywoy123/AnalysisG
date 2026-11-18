@@ -2,9 +2,11 @@
 #include <sys/stat.h>
 #include <filesystem>
 #include <unistd.h>
+#include <cstdlib>
 
 void tools::create_path(std::string input_path){
     tools::replace(&input_path, "./", ""); 
+    if (!input_path.size()){return;}
     bool f = tools::is_file(input_path);
     std::vector<std::string> cuts = tools::split(input_path, "/"); 
     
@@ -31,6 +33,7 @@ void tools::delete_path(std::string input_path){
 }
 
 bool tools::is_file(std::string path){
+    path = tools::absolute_path(path);
     return std::filesystem::is_regular_file(path); 
 }
 
@@ -62,5 +65,6 @@ std::vector<std::string> tools::ls(std::string path, std::string ext){
 }
 
 std::string tools::absolute_path(std::string path){
-    return std::filesystem::weakly_canonical(path).string(); 
+    tools::replace(&path, "~", std::string(std::getenv("HOME"))); 
+    return std::filesystem::absolute(path).string(); 
 }

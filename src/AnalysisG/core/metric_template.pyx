@@ -12,8 +12,8 @@ from cython.parallel cimport prange
 from cython.operator cimport dereference as deref
 
 cdef class MetricTemplate:
-    def __cinit__(self): 
-        self.mtx = NULL 
+    def __cinit__(self):
+        self.mtx = NULL
         self.root_leaves = {}
         self.root_fx = {}
         self.var_seq = {"run-name" : None, "variables" : None}

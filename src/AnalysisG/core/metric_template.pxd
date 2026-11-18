@@ -34,7 +34,7 @@ cdef inline bool finder(string* fname, vector[string]* kfolds, vector[string]* e
         if not tl.has_string(fname, tmp): continue
         if not tl.ends_with(fname, string(b".root")): continue
         found_k = True; break
-   
+
     for ix in deref(epochs):
         tmp = string(b"/epoch-") + ix + string(b"/")
         if not tl.has_string(fname, tmp): continue

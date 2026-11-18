@@ -137,49 +137,49 @@ class lossfx:
         void build_rmsprop(optimizer_params_t* op, std::vector<torch::Tensor>* params); 
         void build_sgd(optimizer_params_t* op, std::vector<torch::Tensor>* params); 
 
-        void build_fx_loss(torch::nn::BCELossImpl* lossfx_);                      
-        void build_fx_loss(torch::nn::BCEWithLogitsLossImpl* lossfx_);            
-        void build_fx_loss(torch::nn::CosineEmbeddingLossImpl* lossfx_);          
-        void build_fx_loss(torch::nn::CrossEntropyLossImpl* lossfx_);             
-        void build_fx_loss(torch::nn::CTCLossImpl* lossfx_);                      
-        void build_fx_loss(torch::nn::HingeEmbeddingLossImpl* lossfx_);           
-        void build_fx_loss(torch::nn::HuberLossImpl* lossfx_);                    
-        void build_fx_loss(torch::nn::KLDivLossImpl* lossfx_);                    
-        void build_fx_loss(torch::nn::L1LossImpl* lossfx_);                       
-        void build_fx_loss(torch::nn::MarginRankingLossImpl* lossfx_);            
-        void build_fx_loss(torch::nn::MSELossImpl* lossfx_);                      
-        void build_fx_loss(torch::nn::MultiLabelMarginLossImpl* lossfx_);         
-        void build_fx_loss(torch::nn::MultiLabelSoftMarginLossImpl* lossfx_);     
-        void build_fx_loss(torch::nn::MultiMarginLossImpl* lossfx_);              
-        void build_fx_loss(torch::nn::NLLLossImpl* lossfx_);                      
-        void build_fx_loss(torch::nn::PoissonNLLLossImpl* lossfx_);               
-        void build_fx_loss(torch::nn::SmoothL1LossImpl* lossfx_);                 
-        void build_fx_loss(torch::nn::SoftMarginLossImpl* lossfx_);                
-        void build_fx_loss(torch::nn::TripletMarginLossImpl* lossfx_);             
+        void build_fx_loss(torch::nn::BCELossImpl*                       lossfx_);                      
+        void build_fx_loss(torch::nn::BCEWithLogitsLossImpl*             lossfx_);            
+        void build_fx_loss(torch::nn::CosineEmbeddingLossImpl*           lossfx_);          
+        void build_fx_loss(torch::nn::CrossEntropyLossImpl*              lossfx_);             
+        void build_fx_loss(torch::nn::CTCLossImpl*                       lossfx_);                      
+        void build_fx_loss(torch::nn::HingeEmbeddingLossImpl*            lossfx_);           
+        void build_fx_loss(torch::nn::HuberLossImpl*                     lossfx_);                    
+        void build_fx_loss(torch::nn::KLDivLossImpl*                     lossfx_);                    
+        void build_fx_loss(torch::nn::L1LossImpl*                        lossfx_);                       
+        void build_fx_loss(torch::nn::MarginRankingLossImpl*             lossfx_);            
+        void build_fx_loss(torch::nn::MSELossImpl*                       lossfx_);                      
+        void build_fx_loss(torch::nn::MultiLabelMarginLossImpl*          lossfx_);         
+        void build_fx_loss(torch::nn::MultiLabelSoftMarginLossImpl*      lossfx_);     
+        void build_fx_loss(torch::nn::MultiMarginLossImpl*               lossfx_);              
+        void build_fx_loss(torch::nn::NLLLossImpl*                       lossfx_);                      
+        void build_fx_loss(torch::nn::PoissonNLLLossImpl*                lossfx_);               
+        void build_fx_loss(torch::nn::SmoothL1LossImpl*                  lossfx_);                 
+        void build_fx_loss(torch::nn::SoftMarginLossImpl*                lossfx_);                
+        void build_fx_loss(torch::nn::TripletMarginLossImpl*             lossfx_);             
         void build_fx_loss(torch::nn::TripletMarginWithDistanceLossImpl* lossfx_); 
 
 
         // loss functions
-        torch::Tensor _fx_loss(torch::nn::BCELossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::BCEWithLogitsLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::CosineEmbeddingLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::CrossEntropyLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::CTCLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::HingeEmbeddingLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::HuberLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::KLDivLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::L1LossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::MarginRankingLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::MSELossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::MultiLabelMarginLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::MultiLabelSoftMarginLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::MultiMarginLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::NLLLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::PoissonNLLLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::SmoothL1LossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::SoftMarginLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::TripletMarginLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
-        torch::Tensor _fx_loss(torch::nn::TripletMarginWithDistanceLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);   
+        torch::Tensor _fx_loss(torch::nn::BCELossImpl*                       lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::BCEWithLogitsLossImpl*             lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::CosineEmbeddingLossImpl*           lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::CrossEntropyLossImpl*              lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::CTCLossImpl*                       lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::HingeEmbeddingLossImpl*            lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::HuberLossImpl*                     lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::KLDivLossImpl*                     lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::L1LossImpl*                        lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::MarginRankingLossImpl*             lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::MSELossImpl*                       lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::MultiLabelMarginLossImpl*          lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::MultiLabelSoftMarginLossImpl*      lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::MultiMarginLossImpl*               lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::NLLLossImpl*                       lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::PoissonNLLLossImpl*                lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::SmoothL1LossImpl*                  lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::SoftMarginLossImpl*                lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::TripletMarginLossImpl*             lossfx_, torch::Tensor* pred, torch::Tensor* truth);
+        torch::Tensor _fx_loss(torch::nn::TripletMarginWithDistanceLossImpl* lossfx_, torch::Tensor* pred, torch::Tensor* truth);
 
 
         // ------------------ Optimizers ------------------ //

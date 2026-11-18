@@ -67,10 +67,23 @@ enum class loss_enum {
 
 enum class scheduler_enum{
     steplr,
-    reducelronplateauscheduler,
     lrscheduler,
+    reducelronplateauscheduler,
     invalid_scheduler
 };
+
+
+enum class mode_enum {
+    training, validation, evaluation, invalid
+}; 
+
+enum class batch_enum {
+    batch_mean, target, zero_inf,  
+    blank, margin, beta, eps,       
+    smoothing, weight, ignore,    
+    mean, sum, swap, full,      
+    none, invalid
+}; 
 
 enum class graph_enum {
     data_graph , data_node , data_edge,
@@ -80,15 +93,40 @@ enum class graph_enum {
     weight, batch_index, batch_events
 }; 
 
-enum class mode_enum {
-    training, validation, evaluation, invalid
-}; 
-
 enum class particle_enum {
     index, pdgid, 
     pt, eta, phi, energy, px, pz, py, mass, charge, 
     is_b, is_lep, is_nu, is_add,
     pmc, pmu // bulk cartesian/polar write out
+}; 
+
+
+enum class binning_enum {
+    automatic, scott, sqrt, fixed, invalid
+}; 
+
+enum class normal_enum {
+    count, density, cummulative, probability, pdf, cdf, none,
+    invalid
+}; 
+
+enum class flow_enum {
+    sum, average, none, invalid
+}; 
+
+enum class color_enum {
+    pink, gray, aqua, teal, gold, lime, navy, plum,
+    brown, olive, ivory,
+    purple, orange, orchid, sienna, salmon, indigo, violet,
+    crimson,
+    darkblue,
+    chocolate, slategray,
+    dodgerblue,
+    invalid
+}; 
+
+enum class axial_enum {
+    x, y, z, t, invalid
 }; 
 
 
