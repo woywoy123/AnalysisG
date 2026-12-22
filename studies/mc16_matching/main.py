@@ -1,5 +1,6 @@
 from AnalysisG import Analysis
 from AnalysisG.core.plotting import TH1F, TH2F, TLine
+from pathlib import Path
 
 # event implementation
 from AnalysisG.events.bsm_4tops.event_bsm_4tops import BSM4Tops
@@ -99,7 +100,7 @@ def ExecuteStudy(study, smpls, name, exe = True):
 masses = ["1000"] #, "900", "800", "700", "600", "500", "400"]
 masses.reverse()
 
-root = "/home/tnom6927/Downloads/mc16/"
+root = str(Path.home() / "Downloads" / "mc16") + "/"
 for i in plotting_method:
     study = i
     plt_data = True

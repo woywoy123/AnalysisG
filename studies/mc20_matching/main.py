@@ -1,4 +1,5 @@
 from AnalysisG import Analysis
+from pathlib import Path
 
 # event implementation
 from AnalysisG.events.ssml_mc20 import SSML_MC20
@@ -24,7 +25,7 @@ plotting_method = {
 
 gen_data = False
 figure_path = "./Output/"
-smpls = "/home/tnom6927/Downloads/mc20/*"
+smpls = str(Path.home() / "Downloads" / "mc20" / "*")
 method = plotting_method[study]
 method.figures.figure_path = figure_path
 method.figures.mass_point  = "NULL"

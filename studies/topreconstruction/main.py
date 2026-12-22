@@ -1,4 +1,5 @@
 from AnalysisG import Analysis
+from pathlib import Path
 from AnalysisG.selections.performance.topefficiency.topefficiency import TopEfficiency
 from AnalysisG.metrics.topefficiency.metric_topefficiency import TopEfficiencyMetric
 from AnalysisG.events.gnn import EventGNN
@@ -15,7 +16,7 @@ run = True
 
 mx = TopEfficiencyMetric()
 mx.InterpretROOT(
-    "/home/tnom6927/scratch/Selections/topefficiency-gnn_event/Grift-MRK-1/", 
+    str(Path.home() / "scratch" / "Selections" / "topefficiency-gnn_event" / "Grift-MRK-1"),
     [180], [10], "k-", "Grift-"
 )
 

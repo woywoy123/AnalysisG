@@ -2,11 +2,12 @@ from AnalysisG.core import Tools
 from base import Metric
 from atomics import *
 import sys
+from pathlib import Path
 
-#br = "/home/tnom6927/scratch/" 
-br = "/home/tnom6927/DESY/thesis-data/gnn-model/metrics/"
+#br = str(Path.home() / "scratch")
+br = str(Path.home() / "DESY" / "thesis-data" / "gnn-model" / "metrics") + "/"
 #br = "/mnt/perl/"
-ak = "/run/media/tnom6927/1.44.1-64570/pckl/"
+ak = str(Path("/run/media") / Path.home().name / "1.44.1-64570" / "pckl") + "/"
 def make_train(a, b, c):
     tl = Tools()
     epx, klx = a + 1, b + 1

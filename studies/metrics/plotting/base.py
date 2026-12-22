@@ -2,6 +2,7 @@ from AnalysisG.metrics import AccuracyMetric
 from AnalysisG.core import Tools
 from tqdm import tqdm
 from utils import * 
+from pathlib import Path
 
 class Data:
 
@@ -25,7 +26,7 @@ class Data:
         self.kFold = inst.kFold
         self.Epoch = inst.Epoch
 
-        pth  = "/run/media/tnom6927/1.44.1-64570/pckl/" + self.ModelName
+        pth  = str(Path("/run/media") / Path.home().name / "1.44.1-64570" / "pckl") + "/" + self.ModelName
         pth += "/" + self.ModeName + "/epoch-" + str(self.Epoch)
         mk_pth(pth)
         svpkl(self, pth + "/kfold-" + str(self.kFold) + ".pkl")

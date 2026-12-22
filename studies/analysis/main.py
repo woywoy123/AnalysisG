@@ -5,8 +5,9 @@ from AnalysisG.selections.analysis.regions.regions import Regions
 from figures import entry
 
 import pickle
+from pathlib import Path
 
-smpls = "/home/tnom6927/Downloads/histo/ttZp.503575/user.rqian.42182125._000001.output.root"
+smpls = str(Path.home() / "Downloads" / "histo" / "ttZp.503575" / "user.rqian.42182125._000001.output.root")
 ev = SSML_MC20()
 sel = None # Regions()
 

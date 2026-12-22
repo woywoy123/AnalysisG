@@ -21,7 +21,7 @@ samples = [
 #    ("sm_wh"          , -1),
 #    ("sm_VVll"        , -1),
 #    ("sm_llll"        , -1),
-    ("/home/tnom6927/Downloads/test/*", -1)
+    (str(pathlib.Path.home() / "Downloads" / "test" / "*"), -1)
 ]
 
 params = [
@@ -43,7 +43,7 @@ graphs = [
 ]
 
 kfolds = 10
-sample_path = "/home/tnom6927/Downloads/test/*"
+sample_path = str(pathlib.Path.home() / "Downloads" / "test" / "*")
 
 for gr in graphs:
     gr_name, ev_name = gr

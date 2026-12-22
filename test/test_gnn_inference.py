@@ -1,10 +1,11 @@
 import AnalysisG
+from pathlib import Path
 from AnalysisG import Analysis
 from AnalysisG.graphs.bsm_4tops import *
 from AnalysisG.events.bsm_4tops import *
 from AnalysisG.models import *
 
-root1 = "/home/tnom6927/Downloads/mc16/ttH_tttt_m400/*"
+root1 = str(Path.home() / "Downloads" / "mc16" / "ttH_tttt_m400" / "*")
 
 for i in range(100):
     ev = BSM4Tops()

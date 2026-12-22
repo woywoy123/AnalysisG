@@ -4,6 +4,7 @@ from topefficiency.algorithms import mapping
 
 import pickle
 import pathlib
+from pathlib import Path
 
 class DataX(Data):
     def title(self, val): return self._meta(val).title
@@ -66,15 +67,16 @@ kfold          = "kfold-1"
 epoch          = "epoch-10"
 mrk            = "MRK-1"
 pth            = "./serialized-data/" + mrk + "/" + epoch + "/" + kfold + "/"
-out            = "/import/wu1/tnom6927/TrainingOutput/mc16-inference/"
-figure_path    = "/import/wu1/tnom6927/TrainingOutput/Output/"
+training_output = Path("/import/wu1") / Path.home().name / "TrainingOutput"
+out            = str(training_output / "mc16-inference") + "/"
+figure_path    = str(training_output / "Output") + "/"
 
-graph_cache = "/scratch/tnom6927/graph-data-mc16-full/"
-root_model  = "/import/wu1/tnom6927/TrainingOutput/training-sessions/"
-#data_path   = "/import/wu1/tnom6927/TrainingOutput/grid-data/" # <----- cluster
+graph_cache = str(Path("/scratch") / Path.home().name / "graph-data-mc16-full") + "/"
+root_model  = str(training_output / "training-sessions") + "/"
+#data_path   = str(training_output / "grid-data") + "/" # <----- cluster
 
 #data_path = "/CERN/trainings/mc16-full-inference/ROOT/" + graph_name + graph_prefix + "Grift/" + mrk + "/" + epoch + "/" + kfold + "/" # <----- local
-data_path = "/import/wu1/tnom6927/TrainingOutput/mc16-inference/ROOT/" + graph_name + graph_prefix + "Grift/" + mrk + "/" + epoch + "/" + kfold + "/"
+data_path = str(training_output / "mc16-inference" / "ROOT") + "/" + graph_name + graph_prefix + "Grift/" + mrk + "/" + epoch + "/" + kfold + "/"
 #data_path = "/CERN/Samples/mc16-full/"
 
 epx = [i+1*(i==0) for i in range(0, 10, 1)]

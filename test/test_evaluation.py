@@ -1,4 +1,5 @@
 import AnalysisG
+from pathlib import Path
 from AnalysisG.core import Analysis
 from AnalysisG.graphs.bsm_4tops import *
 from AnalysisG.events.bsm_4tops import *
@@ -10,7 +11,7 @@ ev = BSM4Tops()
 gr = GraphTruthJets()
 
 root1 = "./samples/dilepton/*"
-root2 =  "/home/tnom6927/scratch/data/*"
+root2 = str(Path.home() / "scratch" / "data" / "*")
 
 gn = Grift()
 gn.name = "MRK-1"
@@ -20,7 +21,7 @@ gn.i_node  = ["pt", "eta", "phi", "energy", "charge"]
 gn.i_graph = ["met", "phi"]
 gn.device = "cuda:0"
 
-base_dir = "/home/tnom6927/scratch/"
+base_dir = str(Path.home() / "scratch")
 
 mx = AccuracyMetric()
 mx.RunNames = {
