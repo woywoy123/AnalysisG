@@ -1,8 +1,11 @@
 import pyc
 import sys
-sys.path.append("/data/gpfs/projects/punim0011/tnom6927/analysisg/anag-a100/pyc/build/pyc/")
+from pathlib import Path
+
+build = Path("/data/gpfs/projects/punim0011") / Path.home().name / "analysisg" / "anag-a100" / "pyc" / "build" / "pyc"
+sys.path.append(str(build))
 
 import main
-main.pyc = pyc.pyc("/data/gpfs/projects/punim0011/tnom6927/analysisg/anag-a100/pyc/build/pyc/interface")
+main.pyc = pyc.pyc(str(build / "interface"))
 main.dev_name = "./a100"
 main.start(sys.argv[1])

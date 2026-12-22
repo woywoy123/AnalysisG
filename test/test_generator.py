@@ -1,3 +1,4 @@
+from pathlib import Path
 from AnalysisG import Analysis
 from AnalysisG.core.lossfx import OptimizerConfig
 from AnalysisG.events.bsm_4tops.event_bsm_4tops import BSM4Tops
@@ -6,7 +7,7 @@ from AnalysisG.graphs.bsm_4tops import GraphTops, GraphChildren, GraphTruthJets,
 from AnalysisG.models import *
 
 root1 = "./samples/dilepton/*"
-#root1 = "/home/tnom6927/Downloads/sample/*"
+#root1 = str(Path.home() / "Downloads" / "sample" / "*")
 
 x = BSM4Tops()
 #tt = GraphChildren()

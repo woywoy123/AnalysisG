@@ -1,5 +1,6 @@
 #import torch
 import AnalysisG
+from pathlib import Path
 from AnalysisG import Analysis
 from AnalysisG.core.lossfx import OptimizerConfig
 from AnalysisG.events.bsm_4tops.event_bsm_4tops import BSM4Tops
@@ -8,8 +9,8 @@ from AnalysisG.events import SSML_MC20
 from AnalysisG.models import *
 
 root1 = "./samples/dilepton/DAOD_TOPQ1.21955717._000001.root"
-#root1 = "/home/tnom6927/Downloads/mc16/tmp/*" #user.tnommens.40945479._000001.output.root"
-#root1 = "/home/tnom6927/Downloads/mc16/ttH_tttt_m400/*"
+#root1 = str(Path.home() / "Downloads" / "mc16" / "tmp" / "*") #user.*.40945479._000001.output.root"
+#root1 = str(Path.home() / "Downloads" / "mc16" / "ttH_tttt_m400" / "*")
 
 x = BSM4Tops()
 #x = SSML_MC20()

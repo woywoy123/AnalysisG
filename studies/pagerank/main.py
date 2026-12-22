@@ -1,5 +1,6 @@
 from AnalysisG.metrics.pagerank.mpagerank import PageRankMetric
 from task import *
+from pathlib import Path
 
 paralm = 10
 epx    = [i+1 for i in range(200)]
@@ -10,7 +11,7 @@ modes  = ["validation", "training"]
 
 pr = PageRankMetric()
 pr.weights = "~/DESY/thesis-data/gnn-model/training/base/GraphDetectorLep/Grift/"
-pr.output  = "/run/media/tnom6927/1.44.1-64570/"
+pr.output  = str(Path("/run/media") / Path.home().name / "1.44.1-64570") + "/"
 pr.cache   = "./ProjectName/metric/pagerank"
 pr.targets = {
     "MRK-1" : epx, "MRK-2" : epx, "MRK-3" : epx, "MRK-4" : epx,
